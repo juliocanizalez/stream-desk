@@ -78,6 +78,7 @@ export async function buildApp({
 
       reply.hijack();
       const response = reply.raw;
+      if (response.destroyed) return;
       response.on("close", () => disconnected.abort());
       response.writeHead(200, {
         ...securityHeaders,

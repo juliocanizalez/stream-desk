@@ -1,3 +1,4 @@
+import { once } from "node:events";
 import { mkdtemp, rm, writeFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
@@ -138,6 +139,32 @@ describe("chat endpoint", () => {
     expect(upstream?.aborted).toBe(false);
     controller.abort();
     await vi.waitFor(() => expect(upstream?.aborted).toBe(true));
+  });
+
+  it("never calls the provider for a client that left before streaming began", async () => {
+    const stream = vi.fn();
+    const app = await start({ provider: fake(stream) });
+    let waiting = false;
+    let released = false;
+    app.addHook("preHandler", async (_request, reply) => {
+      waiting = true;
+      await once(reply.raw, "close");
+      released = true;
+    });
+    const address = await app.listen({ port: 0, host: "127.0.0.1" });
+    const controller = new AbortController();
+    const request = fetch(`${address}/api/chat`, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify(question("refunds")),
+      signal: controller.signal,
+    });
+    await vi.waitFor(() => expect(waiting).toBe(true));
+    controller.abort();
+    await expect(request).rejects.toThrow();
+    await vi.waitFor(() => expect(released).toBe(true));
+    await new Promise((resolve) => setImmediate(resolve));
+    expect(stream).not.toHaveBeenCalled();
   });
 
   it("ends a stalled answer with an error event after the timeout", async () => {
