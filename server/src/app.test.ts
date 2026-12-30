@@ -201,6 +201,7 @@ describe("server", () => {
     const response = await app.inject("/");
     expect(response.body).toBe("<title>desk</title>");
     expect(response.headers["content-security-policy"]).toContain("default-src 'self'");
+    expect(response.headers["x-frame-options"]).toBe("DENY");
     await rm(publicDir, { recursive: true });
   });
 });
