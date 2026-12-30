@@ -107,7 +107,7 @@ Behaviour worth reading in the code:
 - A stopped or failed answer stays on screen with a label. Failed answers are left out of the
   history sent with the next question.
 - Regenerating or retrying replaces the last answer, and the last finished one can be restored until
-  a new one completes.
+  a new one completes or another question is asked.
 - Autoscroll follows new text until you scroll up, then offers a "Jump to latest" button.
 - Screen readers hear whole sentences as they arrive rather than every token.
 

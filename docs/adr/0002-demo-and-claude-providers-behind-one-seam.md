@@ -37,4 +37,5 @@ the event mapping and that an abort reaches the upstream request.
 
 - The demo ignores conversation context beyond what retrieval uses, and its answers are stiff.
 - Prompt quality with the real model is not covered by tests. That needs an evaluation set.
-- Adding a provider means writing one function and one branch in `server/src/main.ts`.
+- Adding a provider means writing one function and one branch in `server/src/main.ts`, then naming
+  it in the server info schema in `contracts/` and in the client notice.
