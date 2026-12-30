@@ -55,7 +55,7 @@ export function Composer({ ref, busy, onSend, onStop }: Props) {
           </button>
         )}
       </div>
-      <p id="composer-hint" className="hint">
+      <p id="composer-hint" className={remaining < 200 ? "hint" : "hint hint-keys"}>
         {remaining < 200
           ? `${remaining} characters left`
           : "Enter sends, Shift+Enter adds a line, Esc stops an answer"}
