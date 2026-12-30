@@ -6,8 +6,9 @@ export default defineConfig({
     outDir: "../dist",
     emptyOutDir: false,
     target: "node24",
+    license: { fileName: "server-licenses.md" },
     rolldownOptions: {
-      output: { entryFileNames: "server.mjs" },
+      output: { entryFileNames: "server.mjs", codeSplitting: false },
     },
   },
   ssr: { noExternal: true },
