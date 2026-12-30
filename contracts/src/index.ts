@@ -1,5 +1,7 @@
 import { z } from "zod";
 
+z.config({ jitless: true });
+
 export const limits = {
   questionChars: 2000,
   answerChars: 20_000,
